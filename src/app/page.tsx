@@ -1,16 +1,29 @@
+import { cookies } from "next/headers";
 import { AgendaSection } from "@/components/AgendaSection";
 import { DailyMissions } from "@/components/DailyMissions";
 import { DailyQuoteCard } from "@/components/DailyQuoteCard";
 import { DashboardStats } from "@/components/DashboardStats";
 import { HeroActions } from "@/components/HeroActions";
+import { LoginView } from "@/components/LoginView";
 import { LogoutButton } from "@/components/LogoutButton";
 import { PlanProvider } from "@/components/PlanProvider";
 import { ProspectMessage } from "@/components/ProspectMessage";
 import { TodayLabel } from "@/components/TodayLabel";
 import { WeeklyMetrics } from "@/components/WeeklyMetrics";
 import { LEVELS, ROADMAP_PHASES, ROUTINE_BLOCKS } from "@/data/plan-data";
+import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  const isAuthenticated = await verifySessionToken(token);
+
+  if (!isAuthenticated) {
+    return <LoginView />;
+  }
+
   return (
     <PlanProvider>
       <div className="wrap">
