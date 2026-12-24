@@ -17,6 +17,13 @@ export function HeroActions() {
       <button
         type="button"
         className="btn secondary"
+        onClick={() => scrollToId("agenda")}
+      >
+        📅 Mon agenda
+      </button>
+      <button
+        type="button"
+        className="btn secondary"
         onClick={() => scrollToId("roadmap")}
       >
         Voir ma feuille de route

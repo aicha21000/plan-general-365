@@ -11,6 +11,7 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import {
+  AgendaEvent,
   DEFAULT_STATE,
   getTodayKey,
   getWeekKey,
@@ -49,6 +50,18 @@ interface PlanContextValue {
   saveMetrics: (entry: WeeklyMetricsEntry) => void;
   exportData: () => void;
   importData: (jsonText: string) => boolean;
+  addAgendaEvent: (
+    dateKey: string,
+    event: Omit<AgendaEvent, "id" | "done">
+  ) => void;
+  toggleAgendaEvent: (dateKey: string, eventId: string) => void;
+  updateAgendaEvent: (dateKey: string, event: AgendaEvent) => void;
+  moveAgendaEvent: (
+    fromDateKey: string,
+    toDateKey: string,
+    eventId: string
+  ) => void;
+  deleteAgendaEvent: (dateKey: string, eventId: string) => void;
   showToast: (message: string) => void;
 }
 
@@ -379,6 +392,107 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
     [user, pushToCloud, showToast]
   );
 
+  const addAgendaEvent = useCallback(
+    (dateKey: string, event: Omit<AgendaEvent, "id" | "done">) => {
+      const id =
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+      persist((prev) => {
+        const list = prev.agenda[dateKey] ?? [];
+        const nextList = [...list, { ...event, id, done: false }].sort((a, b) =>
+          (a.time || "99:99").localeCompare(b.time || "99:99")
+        );
+        return {
+          ...prev,
+          agenda: { ...prev.agenda, [dateKey]: nextList },
+        };
+      });
+      showToast("Événement ajouté à l’agenda");
+    },
+    [persist, showToast]
+  );
+
+  const toggleAgendaEvent = useCallback(
+    (dateKey: string, eventId: string) => {
+      persist((prev) => {
+        const list = prev.agenda[dateKey] ?? [];
+        const nextList = list.map((item) =>
+          item.id === eventId ? { ...item, done: !item.done } : item
+        );
+        return {
+          ...prev,
+          agenda: { ...prev.agenda, [dateKey]: nextList },
+        };
+      });
+    },
+    [persist]
+  );
+
+  const updateAgendaEvent = useCallback(
+    (dateKey: string, updated: AgendaEvent) => {
+      persist((prev) => {
+        const list = prev.agenda[dateKey] ?? [];
+        const nextList = list
+          .map((item) => (item.id === updated.id ? updated : item))
+          .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+        return {
+          ...prev,
+          agenda: { ...prev.agenda, [dateKey]: nextList },
+        };
+      });
+      showToast("Événement mis à jour");
+    },
+    [persist, showToast]
+  );
+
+  const moveAgendaEvent = useCallback(
+    (fromDateKey: string, toDateKey: string, eventId: string) => {
+      if (fromDateKey === toDateKey) return;
+      persist((prev) => {
+        const sourceList = prev.agenda[fromDateKey] ?? [];
+        const targetItem = sourceList.find((item) => item.id === eventId);
+        if (!targetItem) return prev;
+
+        const nextSource = sourceList.filter((item) => item.id !== eventId);
+        const nextTarget = [...(prev.agenda[toDateKey] ?? []), targetItem].sort(
+          (a, b) => (a.time || "99:99").localeCompare(b.time || "99:99")
+        );
+
+        const nextAgenda = { ...prev.agenda };
+        if (nextSource.length > 0) {
+          nextAgenda[fromDateKey] = nextSource;
+        } else {
+          delete nextAgenda[fromDateKey];
+        }
+        nextAgenda[toDateKey] = nextTarget;
+
+        return { ...prev, agenda: nextAgenda };
+      });
+      showToast(`Déplacé au ${toDateKey}`);
+    },
+    [persist, showToast]
+  );
+
+  const deleteAgendaEvent = useCallback(
+    (dateKey: string, eventId: string) => {
+      persist((prev) => {
+        const list = prev.agenda[dateKey] ?? [];
+        const nextList = list.filter((item) => item.id !== eventId);
+        const nextAgenda = { ...prev.agenda };
+        if (nextList.length > 0) {
+          nextAgenda[dateKey] = nextList;
+        } else {
+          delete nextAgenda[dateKey];
+        }
+        return { ...prev, agenda: nextAgenda };
+      });
+      showToast("Événement supprimé");
+    },
+    [persist, showToast]
+  );
+
   const value = useMemo<PlanContextValue>(
     () => ({
       state,
@@ -395,6 +509,11 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
       saveMetrics,
       exportData,
       importData,
+      addAgendaEvent,
+      toggleAgendaEvent,
+      updateAgendaEvent,
+      moveAgendaEvent,
+      deleteAgendaEvent,
       showToast,
     }),
     [
@@ -412,6 +531,11 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
       saveMetrics,
       exportData,
       importData,
+      addAgendaEvent,
+      toggleAgendaEvent,
+      updateAgendaEvent,
+      moveAgendaEvent,
+      deleteAgendaEvent,
       showToast,
     ]
   );

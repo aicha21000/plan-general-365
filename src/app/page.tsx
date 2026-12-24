@@ -1,3 +1,4 @@
+import { AgendaSection } from "@/components/AgendaSection";
 import { DailyMissions } from "@/components/DailyMissions";
 import { DailyQuoteCard } from "@/components/DailyQuoteCard";
 import { DashboardStats } from "@/components/DashboardStats";
@@ -46,6 +47,8 @@ export default function HomePage() {
         <main className="grid">
           <DashboardStats />
           <DailyQuoteCard />
+
+          <AgendaSection />
 
           <DailyMissions />
 

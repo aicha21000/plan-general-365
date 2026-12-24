@@ -12,6 +12,22 @@ export interface WeeklyMetricsEntry {
   mNotes: string;
 }
 
+export type AgendaCategory =
+  | "travail"
+  | "prospection"
+  | "creation"
+  | "perso"
+  | "urgent";
+
+export interface AgendaEvent {
+  id: string;
+  title: string;
+  time?: string;
+  category: AgendaCategory;
+  notes?: string;
+  done: boolean;
+}
+
 export interface PlanState {
   xp: number;
   done: Record<string, number[]>;
@@ -19,6 +35,7 @@ export interface PlanState {
   streak: number;
   metrics: Record<string, WeeklyMetricsEntry>;
   metricXP: Record<string, boolean>;
+  agenda: Record<string, AgendaEvent[]>;
 }
 
 export const EMPTY_METRICS: WeeklyMetricsEntry = {
@@ -38,6 +55,7 @@ export const DEFAULT_STATE: PlanState = {
   streak: 0,
   metrics: {},
   metricXP: {},
+  agenda: {},
 };
 
 export function getTodayKey(date = new Date()): string {
@@ -99,6 +117,8 @@ export function parseStoredState(raw: string | null): PlanState {
         parsed.metricXP && typeof parsed.metricXP === "object"
           ? parsed.metricXP
           : {},
+      agenda:
+        parsed.agenda && typeof parsed.agenda === "object" ? parsed.agenda : {},
     };
   } catch {
     return DEFAULT_STATE;
