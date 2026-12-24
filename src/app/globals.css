@@ -965,3 +965,49 @@ details ul {
     grid-template-columns: 1fr;
   }
 }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.login-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+}
+
+.login-card input[type="password"] {
+  width: 100%;
+  background: #fffaf5;
+  border: 1px solid #e8dcd1;
+  color: var(--text);
+  border-radius: 11px;
+  padding: 10px;
+  outline: none;
+}
+
+.login-card input[type="password"]:focus {
+  border-color: #a6b99d;
+  box-shadow: 0 0 0 3px #a6b99d25;
+}
+
+.login-error {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fbe2df;
+  color: #a53f36;
+  font-size: 13px;
+  font-weight: 600;
+}

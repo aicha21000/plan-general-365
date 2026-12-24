@@ -3,6 +3,7 @@ import { DailyMissions } from "@/components/DailyMissions";
 import { DailyQuoteCard } from "@/components/DailyQuoteCard";
 import { DashboardStats } from "@/components/DashboardStats";
 import { HeroActions } from "@/components/HeroActions";
+import { LogoutButton } from "@/components/LogoutButton";
 import { PlanProvider } from "@/components/PlanProvider";
 import { ProspectMessage } from "@/components/ProspectMessage";
 import { TodayLabel } from "@/components/TodayLabel";
@@ -23,7 +24,10 @@ export default function HomePage() {
               <h1>PLAN GÉNÉRAL</h1>
             </div>
           </div>
-          <TodayLabel />
+          <div className="header-right">
+            <TodayLabel />
+            <LogoutButton />
+          </div>
         </header>
 
         <section className="hero">
