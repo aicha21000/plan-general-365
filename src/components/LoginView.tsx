@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function LoginView() {
   const [username, setUsername] = useState("");
@@ -37,24 +38,28 @@ export function LoginView() {
   return (
     <main className="login-wrap">
       <div className="card login-card">
-        <div className="brand" style={{ marginBottom: "16px" }}>
-          <div className="logo" aria-hidden="true">
-            🌿
-          </div>
-          <div>
-            <div className="eyebrow">Espace privé · Accès restreint</div>
-            <h1>PLAN GÉNÉRAL</h1>
-          </div>
-        </div>
-
-        <h2
+        <div
           style={{
-            fontFamily: "var(--font-serif), Georgia, serif",
-            fontSize: "22px",
-            margin: "0 0 8px",
-            color: "#f8fafc",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            gap: "12px",
+            marginBottom: "16px",
           }}
         >
+          <div className="brand">
+            <div className="logo" aria-hidden="true">
+              🌿
+            </div>
+            <div>
+              <div className="eyebrow">Espace privé · Accès restreint</div>
+              <h1>PLAN GÉNÉRAL</h1>
+            </div>
+          </div>
+          <ThemeToggle />
+        </div>
+
+        <h2 className="login-title">
           Bienvenue sur ton espace personnel
         </h2>
         <p className="sub" style={{ marginBottom: "16px" }}>

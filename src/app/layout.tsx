@@ -36,7 +36,15 @@ export default function RootLayout({
     <html
       lang="fr"
       className={`${plusJakarta.variable} ${fraunces.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('planGeneral365_theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

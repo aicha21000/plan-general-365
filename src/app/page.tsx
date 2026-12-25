@@ -8,6 +8,7 @@ import { LoginView } from "@/components/LoginView";
 import { LogoutButton } from "@/components/LogoutButton";
 import { PlanProvider } from "@/components/PlanProvider";
 import { ProspectMessage } from "@/components/ProspectMessage";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { TodayLabel } from "@/components/TodayLabel";
 import { WeeklyMetrics } from "@/components/WeeklyMetrics";
 import { LEVELS, ROADMAP_PHASES, ROUTINE_BLOCKS } from "@/data/plan-data";
@@ -39,6 +40,7 @@ export default async function HomePage() {
           </div>
           <div className="header-right">
             <TodayLabel />
+            <ThemeToggle />
             <LogoutButton />
           </div>
         </header>
@@ -50,7 +52,7 @@ export default async function HomePage() {
           <h2>
             Faire grandir tes projets.
             <br />
-            <span style={{ color: "#34d399" }}>Chaque jour compte.</span>
+            <span className="hero-accent">Chaque jour compte.</span>
           </h2>
           <p>
             Installe-toi avec ton café, prends soin de tes projets comme de tes
