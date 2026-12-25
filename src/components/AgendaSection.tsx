@@ -12,11 +12,11 @@ const CATEGORIES: Array<{
   color: string;
   bg: string;
 }> = [
-  { id: "travail", label: "Travail", color: "#5e7c58", bg: "#e5efe1" },
-  { id: "prospection", label: "Prospection", color: "#9e7335", bg: "#f6ead6" },
-  { id: "creation", label: "Création", color: "#687f94", bg: "#e6eef4" },
-  { id: "perso", label: "Perso", color: "#a46569", bg: "#f6e4e5" },
-  { id: "urgent", label: "Urgent", color: "#b65047", bg: "#fbe2df" },
+  { id: "travail", label: "Travail", color: "#34d399", bg: "rgba(16, 185, 129, 0.16)" },
+  { id: "prospection", label: "Prospection", color: "#fbbf24", bg: "rgba(245, 158, 11, 0.16)" },
+  { id: "creation", label: "Création", color: "#38bdf8", bg: "rgba(56, 189, 248, 0.16)" },
+  { id: "perso", label: "Perso", color: "#f472b6", bg: "rgba(244, 114, 182, 0.16)" },
+  { id: "urgent", label: "Urgent", color: "#f87171", bg: "rgba(239, 68, 68, 0.18)" },
 ];
 
 const CATEGORY_MAP = Object.fromEntries(

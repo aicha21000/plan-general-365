@@ -45,12 +45,12 @@ export default async function HomePage() {
 
         <section className="hero">
           <div className="eyebrow">
-            ☀ Un pas après l’autre · avec douceur et constance
+            ⚡ Discipline &amp; Élan · 365 jours d&apos;action
           </div>
           <h2>
             Faire grandir tes projets.
             <br />
-            <span style={{ color: "#829b7b" }}>À ton rythme, chaque jour.</span>
+            <span style={{ color: "#34d399" }}>Chaque jour compte.</span>
           </h2>
           <p>
             Installe-toi avec ton café, prends soin de tes projets comme de tes

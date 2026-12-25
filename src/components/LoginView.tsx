@@ -52,7 +52,7 @@ export function LoginView() {
             fontFamily: "var(--font-serif), Georgia, serif",
             fontSize: "22px",
             margin: "0 0 8px",
-            color: "#5d5149",
+            color: "#f8fafc",
           }}
         >
           Bienvenue sur ton espace personnel
